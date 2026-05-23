@@ -1,0 +1,15 @@
+{
+  "name": "review-crawler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple web app to crawl Google Play and App Store reviews and export them as CSV.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "google-play-scraper": "^10.1.2"
+  }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Crawler</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>Review Crawler</h1>
+            <p>Collect Google Play and App Store reviews by date range and rating, then export CSV.</p>
+          </div>
+          <button id="downloadButton" class="secondary" type="button" disabled>CSV</button>
+        </header>
+
+        <form id="crawlerForm" class="panel">
+          <label class="wide">
+            <span>App URL</span>
+            <input id="url" name="url" type="url" placeholder="https://play.google.com/store/apps/details?id=..." required>
+          </label>
+
+          <label>
+            <span>Store</span>
+            <select id="platform" name="platform">
+              <option value="auto">Auto detect</option>
+              <option value="google-play">Google Play</option>
+              <option value="app-store">App Store</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Country</span>
+            <input id="country" name="country" type="text" maxlength="2" value="kr">
+          </label>
+
+          <label>
+            <span>Start date</span>
+            <input id="from" name="from" type="date">
+          </label>
+
+          <label>
+            <span>End date</span>
+            <input id="to" name="to" type="date">
+          </label>
+
+          <label>
+            <span>Max reviews to scan</span>
+            <input id="scanLimit" name="scanLimit" type="number" min="1" max="100000" value="50000">
+          </label>
+
+          <fieldset class="ratings wide">
+            <legend>Ratings</legend>
+            <label><input type="checkbox" name="rating" value="1" checked> 1</label>
+            <label><input type="checkbox" name="rating" value="2" checked> 2</label>
+            <label><input type="checkbox" name="rating" value="3" checked> 3</label>
+            <label><input type="checkbox" name="rating" value="4" checked> 4</label>
+            <label><input type="checkbox" name="rating" value="5" checked> 5</label>
+          </fieldset>
+
+          <fieldset class="ratings wide">
+            <legend>Languages</legend>
+            <label><input type="checkbox" name="language" value="ko" checked> Korean</label>
+            <label><input type="checkbox" name="language" value="en"> English</label>
+            <label><input type="checkbox" name="language" value="ja"> Japanese</label>
+            <label><input type="checkbox" name="language" value="zh"> Chinese</label>
+          </fieldset>
+
+          <button id="crawlButton" class="primary wide" type="submit">Collect Reviews</button>
+        </form>
+
+        <section class="status" aria-live="polite">
+          <div>
+            <span class="label">Status</span>
+            <strong id="statusText">Ready</strong>
+          </div>
+          <div>
+            <span class="label">Result</span>
+            <strong id="summaryText">0 reviews</strong>
+          </div>
+        </section>
+
+        <section class="results">
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Lang</th>
+                  <th>Date</th>
+                  <th>Rating</th>
+                  <th>Title</th>
+                  <th>Review</th>
+                  <th>Version</th>
+                  <th>Author</th>
+                </tr>
+              </thead>
+              <tbody id="reviewsBody">
+                <tr><td colspan="8" class="empty">No reviews collected.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
